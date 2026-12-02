@@ -36,7 +36,7 @@ h1{font:700 clamp(34px,5vw,48px)/1.05 "Barlow Condensed",sans-serif;margin:0;let
 label.t{display:block;font-size:14px;color:var(--mut);font-weight:600}
 input.f{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
 input.f:focus{border-color:var(--g3);background:var(--g2)}
-.hd,.row{display:grid;grid-template-columns:56px minmax(0,3fr) 70px 90px 90px 132px;gap:8px;align-items:center}
+.hd,.row{display:grid;grid-template-columns:56px minmax(0,3fr) 70px 90px 90px 184px;gap:8px;align-items:center}
 .hd{font-size:13px;font-weight:700;color:var(--mut);margin:16px 0 6px}
 .row{padding:6px 0;border-top:1px solid var(--line)}
 .grip{width:56px;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid transparent;border-radius:10px;background:none;cursor:grab;touch-action:none;padding:0}
@@ -48,6 +48,17 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .cg{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--g2);border-radius:10px;padding:6px 10px;font-size:14px}
 .cg[hidden]{display:none}.cg b{color:var(--acc)}
 .cg button{min-height:34px;padding:0 12px;border-radius:9px;border:1.5px solid var(--acc);background:#fff;color:var(--acc);font-weight:800;font-size:13px}
+.ic.gif{width:44px;font-size:12px;font-weight:800;color:var(--acc);overflow:hidden;padding:0}
+.ic.gif img{width:100%;height:100%;object-fit:cover}.ic.gif.on{border-color:var(--acc)}
+.gpb{max-width:720px}.gph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.gph h3{margin:0}
+.gcur{display:flex;gap:12px;align-items:center;background:var(--g2);border-radius:12px;padding:8px;margin-bottom:10px}.gcur img{width:96px;height:96px;border-radius:10px;background:#fff}.gcur div{display:grid;gap:6px}
+.gtr{font-size:13px;color:var(--mut);margin:6px 0}
+.gres{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:55vh;overflow:auto;padding:2px}
+.gitem{display:grid;gap:4px;align-content:start;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:6px;cursor:pointer}
+.gitem:hover,.gitem:focus-visible{border-color:var(--acc)}
+.gitem img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#f4f4f5}
+.gitem span{font-size:13px;font-weight:700;line-height:1.25}.gitem small{font-size:12px;color:var(--mut)}
+.gcred{font-size:11px;color:var(--mut);margin:8px 0 0}
 .hint{font-size:13px;color:var(--mut);margin:6px 0 0}
 .n{font:700 20px "Barlow Condensed",sans-serif;color:var(--acc);text-align:center}
 .tools{display:flex;gap:4px}
@@ -78,16 +89,17 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .fb{display:none;margin-top:12px}.fb.on{display:block}
 .fb textarea{width:100%;height:90px;font:12px monospace;border:1.5px solid var(--line);border-radius:10px}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.phone{max-width:340px;margin:auto}}
-@media(max-width:640px){.hd{display:none}.row{grid-template-columns:56px repeat(3,minmax(0,1fr));padding:10px 0}.row .nm{grid-column:2/-1}.row .s{grid-column:2}.row .tools{grid-column:2/-1;justify-content:flex-end}.row input.f::placeholder{color:#8aa394}.st{text-align:left}}
+@media(max-width:640px){.gres{grid-template-columns:repeat(2,minmax(0,1fr))}.hd{display:none}.row{grid-template-columns:56px repeat(3,minmax(0,1fr));padding:10px 0}.row .nm{grid-column:2/-1}.row .s{grid-column:2}.row .tools{grid-column:2/-1;justify-content:flex-end}.row input.f::placeholder{color:#8aa394}.st{text-align:left}}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style></head><body>
 <div id="root"></div>
-<script type="application/json" id="data">{"ts":1796219462677,"users":{"leo":{"name":"Léo","days":{"seg":{"t":"SUPERIOR","ex":[{"id":"mx5h6gjaqhup","n":"Puxada Aberta","s":"3","r":"10-12","c":"15"},{"id":"mx5ivjz9tzix","n":"Supino Reto com halteres","s":"3","r":"10-12","c":"10"},{"id":"mx5h7y39flw8","n":"Elevação lateral","s":"3","r":"10-12","c":"4"},{"id":"mx5h6vxazm9w","n":"Biceps Rosca","s":"3","r":"10-12","c":"5"},{"id":"mx5h7fud91dl","n":"Triceps Francês com halter","s":"3","r":"10-12","c":"12"},{"id":"mx5h92tpcyq2","n":"Abdominal solo infra ","s":"3","r":"10-12","c":"-"}]},"ter":{"t":"HIIT - TABATA","ex":[{"id":"mx5h4qbjbgd7","n":"Cardio 60/30","s":"","r":"","c":""}]},"qua":{"t":"FUTEBOL","ex":[{"id":"mx5h568u1l4o","n":"Futebol","s":"","r":"","c":""}]},"qui":{"t":"INFERIOR","ex":[{"id":"mx5hsbf7ipvk","n":"Agachamento","s":"4","r":"10-12","c":"-"},{"id":"mx5haqvi8q96","n":"Leg Press 45","s":"4","r":"10-12","c":"20"},{"id":"mx5i4soaiahv","n":"Avanço/Afundo","s":"4","r":"10-12","c":"5"},{"id":"mx5hrxejw5a0","n":"Cadeira Flexora","s":"4","r":"10-12","c":"25"},{"id":"mx5hd92546lf","n":"Panturrilha","s":"4","r":"10-12","c":"10"}]},"sex":{"t":"FULLBODY","ex":[{"id":"mx5i6ho9sozm","n":"Stiff com halteres","s":"3","r":"10-12","c":""},{"id":"mx5iohzqdnl3","n":"Remada Máquina","s":"3","r":"10-12","c":""},{"id":"mx5i62t583n5","n":"Crucifixo Máquina","s":"3","r":"10-12","c":"20"},{"id":"mx5imh1qlp57","n":"Desenvolvimento","s":"3","r":"10-12","c":""},{"id":"mx5ipfcvcdqy","n":"Abdominal Supra Solo","s":"3","r":"10-12","c":"-"}]},"sab":{"t":"","ex":[]},"dom":{"t":"","ex":[]}}},"anna":{"name":"Anna","days":{"seg":{"t":"SUPERIOR","ex":[{"id":"mx658jof642c","n":"Puxada aberta","s":"3","r":"10-12","c":""},{"id":"mx659f4i5cec","n":"Supino reto com halteres","s":"3","r":"10-12","c":""},{"id":"mx659ucfrv5i","n":"Elevação latera","s":"3","r":"10-12","c":""},{"id":"mx65a7avpwe8","n":"Rosca direta","s":"3","r":"10-12","c":""},{"id":"mx65al1a4szy","n":"Prancha abdominal","s":"3","r":"40\"-60\"","c":""}]},"ter":{"t":"HIIT - TABATA","ex":[{"id":"mx65hwdu9ybx","n":"Cardio 60/30","s":"","r":"","c":""}]},"qua":{"t":"INFERIOR","ex":[{"id":"mx65m6588t2k","n":"Agachamento cálice","s":"3","r":"10-12","c":""},{"id":"mx65mvsj6aln","n":"Elevação pélvica no solo","s":"3","r":"10-12","c":""},{"id":"mx65s5itnm83","n":"Agachamento banco","s":"3","r":"10-12","c":""},{"id":"mx65swoo5lgi","n":"Afundo","s":"3","r":"10-12","c":""},{"id":"mx65pn6w0dva","n":"Panturrilha","s":"3","r":"10-12","c":""}]},"qui":{"t":"HIIT - TABATA","ex":[{"id":"mx65i2uiwtf0","n":"Cardio 60/30","s":"","r":"","c":""}]},"sex":{"t":"FULLBODY","ex":[{"id":"mx66m4i7e0na","n":"Agachamento banco","s":"3","r":"10-12","c":""},{"id":"mx66mlpdnj1y","n":"Remada Máquina","s":"3","r":"10-12","c":""},{"id":"mx66o7qdkax3","n":"Leg Press 45º","s":"3","r":"10-12","c":""},{"id":"mx66n5wh17d8","n":"Desenvolvimento","s":"3","r":"10-12","c":""},{"id":"mx66oq26tiz7","n":"Abdominal supra","s":"3","r":"10-12","c":""}]},"sab":{"t":"","ex":[]},"dom":{"t":"","ex":[]}}}}}</script>
+<script type="application/json" id="data">{"ts":1796221978506,"users":{"leo":{"name":"Léo","days":{"seg":{"t":"SUPERIOR","ex":[{"id":"mx5h6gjaqhup","n":"Puxada Aberta","s":"3","r":"10-12","c":"15","g":"0198-RVwzP10"},{"id":"mx5ivjz9tzix","n":"Supino Reto com halteres","s":"3","r":"10-12","c":"10","g":"0289-SpYC0Kp"},{"id":"mx5h7y39flw8","n":"Elevação lateral","s":"3","r":"10-12","c":"4","g":"0334-DsgkuIt"},{"id":"mx5h6vxazm9w","n":"Biceps Rosca","s":"3","r":"10-12","c":"5","g":"0294-NbVPDMW"},{"id":"mx5h7fud91dl","n":"Triceps Francês com halter","s":"3","r":"10-12","c":"12","g":"2188-kont8Ut"},{"id":"mx5h92tpcyq2","n":"Abdominal solo infra ","s":"3","r":"10-12","c":"-","g":"0872-nCU1Ekp"}]},"ter":{"t":"HIIT - TABATA","ex":[{"id":"mx5h4qbjbgd7","n":"Cardio 60/30","s":"","r":"","c":"","g":"0685-oLrKqDH"}]},"qua":{"t":"FUTEBOL","ex":[{"id":"mx5h568u1l4o","n":"Futebol","s":"","r":"","c":""}]},"qui":{"t":"INFERIOR","ex":[{"id":"mx5hsbf7ipvk","n":"Agachamento","s":"4","r":"10-12","c":"-","g":"0043-qXTaZnJ"},{"id":"mx5haqvi8q96","n":"Leg Press 45","s":"4","r":"10-12","c":"20","g":"1463-2Qh2J1e"},{"id":"mx5i4soaiahv","n":"Avanço/Afundo","s":"4","r":"10-12","c":"5","g":"0336-RRWFUcw"},{"id":"mx5hrxejw5a0","n":"Cadeira Flexora","s":"4","r":"10-12","c":"25","g":"0599-Zg3XY7P"},{"id":"mx5hd92546lf","n":"Panturrilha","s":"4","r":"10-12","c":"10","g":"0605-ykUOVze"}]},"sex":{"t":"FULLBODY","ex":[{"id":"mx5i6ho9sozm","n":"Stiff com halteres","s":"3","r":"10-12","c":"","g":"0432-5eLRITT"},{"id":"mx5iohzqdnl3","n":"Remada Máquina","s":"3","r":"10-12","c":"","g":"1350-7I6LNUG"},{"id":"mx5i62t583n5","n":"Crucifixo Máquina","s":"3","r":"10-12","c":"20","g":"0596-v3xmPAR"},{"id":"mx5imh1qlp57","n":"Desenvolvimento","s":"3","r":"10-12","c":"","g":"0405-znQUdHY"},{"id":"mx5ipfcvcdqy","n":"Abdominal Supra Solo","s":"3","r":"10-12","c":"-","g":"0274-TFqbd8t"}]},"sab":{"t":"","ex":[]},"dom":{"t":"","ex":[]}}},"anna":{"name":"Anna","days":{"seg":{"t":"SUPERIOR","ex":[{"id":"mx658jof642c","n":"Puxada aberta","s":"3","r":"10-12","c":"","g":"0198-RVwzP10"},{"id":"mx659f4i5cec","n":"Supino reto com halteres","s":"3","r":"10-12","c":"","g":"0289-SpYC0Kp"},{"id":"mx659ucfrv5i","n":"Elevação latera","s":"3","r":"10-12","c":"","g":"0334-DsgkuIt"},{"id":"mx65a7avpwe8","n":"Rosca direta","s":"3","r":"10-12","c":"","g":"0031-25GPyDY"},{"id":"mx65al1a4szy","n":"Prancha abdominal","s":"3","r":"40\"-60\"","c":"","g":"2135-VBAWRPG"}]},"ter":{"t":"HIIT - TABATA","ex":[{"id":"mx65hwdu9ybx","n":"Cardio 60/30","s":"","r":"","c":"","g":"0685-oLrKqDH"}]},"qua":{"t":"INFERIOR","ex":[{"id":"mx65m6588t2k","n":"Agachamento cálice","s":"3","r":"10-12","c":"","g":"1760-yn8yg1r"},{"id":"mx65mvsj6aln","n":"Elevação pélvica no solo","s":"3","r":"10-12","c":"","g":"3013-u0cNiij"},{"id":"mx65s5itnm83","n":"Step","s":"3","r":"10-12","c":"","g":"0431-aXtJhlg"},{"id":"mx65swoo5lgi","n":"Afundo","s":"3","r":"10-12","c":"","g":"0336-RRWFUcw"},{"id":"mx65pn6w0dva","n":"Panturrilha","s":"3","r":"10-12","c":"","g":"0605-ykUOVze"}]},"qui":{"t":"HIIT - TABATA","ex":[{"id":"mx65i2uiwtf0","n":"Cardio 60/30","s":"","r":"","c":"","g":"0685-oLrKqDH"}]},"sex":{"t":"FULLBODY","ex":[{"id":"mx66m4i7e0na","n":"Agachamento banco","s":"3","r":"10-12","c":"","g":"0291-mnzcrIB"},{"id":"mx66mlpdnj1y","n":"Remada Máquina","s":"3","r":"10-12","c":"","g":"1350-7I6LNUG"},{"id":"mx66o7qdkax3","n":"Leg Press 45º","s":"3","r":"10-12","c":"","g":"1463-2Qh2J1e"},{"id":"mx66n5wh17d8","n":"Desenvolvimento","s":"3","r":"10-12","c":"","g":"0405-znQUdHY"},{"id":"mx66oq26tiz7","n":"Abdominal supra","s":"3","r":"10-12","c":"","g":"0274-TFqbd8t"}]},"sab":{"t":"","ex":[]},"dom":{"t":"","ex":[]}}}}}</script>
 <script id="app">
 {
 const DAYS=[['seg','Seg','Segunda'],['ter','Ter','Terça'],['qua','Qua','Quarta'],['qui','Qui','Quinta'],['sex','Sex','Sexta'],['sab','Sáb','Sábado'],['dom','Dom','Domingo']];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DK='leoanna-draft';
+const GIFBASE='https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/7455efae41b330c265e7cd4b78dfa848e7ce5ebd/';
 const HOSTED=/github\.io$/.test(location.hostname);
 const REPO='mrcampeonato/leo-e-anna',TKK='leoanna-token',SITE='https://mrcampeonato.github.io/leo-e-anna/';
 let SHA=null;
@@ -127,7 +139,7 @@ function render(){
       <input class="f s" data-f="s" value="${esc(e.s)}" placeholder="Séries" inputmode="numeric" aria-label="Séries">
       <input class="f" data-f="r" value="${esc(e.r)}" placeholder="Reps" aria-label="Repetições">
       <input class="f" data-f="c" value="${esc(e.c)}" placeholder="Carga" inputmode="decimal" aria-label="Carga em kg">
-      <span class="tools"><button class="ic" data-a="up" aria-label="Subir">${svg('up')}</button><button class="ic" data-a="dn" aria-label="Descer">${svg('dn')}</button><button class="ic del" data-a="x" aria-label="Remover">${svg('x')}</button></span>
+      <span class="tools"><button class="ic gif${e.g?' on':''}" data-a="gif" aria-label="${e.g?'Trocar GIF':'Escolher GIF'}" title="${e.g?'Trocar GIF':'Escolher GIF'}">${e.g?`<img src="${GIFBASE}images/${esc(e.g)}.jpg" alt="">`:'GIF'}</button><button class="ic" data-a="up" aria-label="Subir">${svg('up')}</button><button class="ic" data-a="dn" aria-label="Descer">${svg('dn')}</button><button class="ic del" data-a="x" aria-label="Remover">${svg('x')}</button></span>
       <div class="cg" id="cg-${i}"></div>
      </div>`).join(''):`<div class="empty">Nenhum exercício — no celular este dia aparece como descanso.</div>`}</div>
     ${day.ex.length>1?`<p class="hint">Para reordenar, arraste pelos pontinhos ao lado do número ou use as setas.</p>`:''}
@@ -166,6 +178,33 @@ async function loadCargas(){
     if(!r.ok)return;const j=await r.json();CG=JSON.parse(b64d(j.content))||{};paintCargas();
   }catch(e){}
 }
+/* ---------- escolher GIF ---------- */
+let EXS=null,GI=-1;
+const PT2EN=[['prancha abdominal','plank'],['prancha lateral','side plank'],['infra','reverse crunch'],['supra','crunch'],['puxada alta','pulldown'],['puxada aberta','pulldown'],['puxada','pulldown'],['supino inclinado','incline bench press'],['supino declinado','decline bench press'],['supino','bench press'],['halteres','dumbbell'],['halter','dumbbell'],['elevação lateral','lateral raise'],['elevacao lateral','lateral raise'],['elevação frontal','front raise'],['elevação pélvica','glute bridge'],['elevacao pelvica','glute bridge'],['rosca direta','barbell curl'],['rosca martelo','hammer curl'],['rosca','curl'],['bíceps','biceps'],['tríceps francês','triceps extension'],['triceps frances','triceps extension'],['tríceps testa','lying triceps extension'],['tríceps corda','rope pushdown'],['tríceps','triceps'],['abdominal','crunch'],['prancha','plank'],['agachamento cálice','goblet squat'],['agachamento calice','goblet squat'],['agachamento banco','bench squat'],['agachamento sumô','sumo squat'],['agachamento','squat'],['avanço','lunge'],['afundo','lunge'],['passada','lunge'],['cadeira flexora','seated leg curl'],['mesa flexora','lying leg curl'],['cadeira extensora','leg extension'],['extensora','leg extension'],['flexora','leg curl'],['panturrilha','calf raise'],['stiff','stiff leg deadlift'],['levantamento terra','deadlift'],['remada baixa','seated row'],['remada curvada','bent over row'],['remada','row'],['crucifixo inverso','reverse fly'],['crucifixo','fly'],['voador','fly'],['desenvolvimento','shoulder press'],['encolhimento','shrug'],['flexão de braço','push-up'],['flexão','push-up'],['barra fixa','pull-up'],['paralela','dips'],['mergulho','dips'],['abdução','abduction'],['adução','adduction'],['glúteo','glute'],['gluteo','glute'],['step','step-up'],['esteira','run'],['corrida','run'],['cardio','run'],['bicicleta','stationary bike'],['polia','cable'],['máquina','lever'],['maquina','lever'],['barra','barbell'],['banco','bench'],['solo','']];
+const STOP=new Set(['com','de','do','da','no','na','e','o','a','em','sentado','reto','reta','aberta','aberto','fechada','livre','sumo']);
+function pt2en(q){q=' '+String(q||'').toLowerCase()+' ';for(const [pt,en] of PT2EN){q=q.split(pt).join(' '+en+' ')}return q.split(/[^a-z0-9-]+/).filter(w=>w&&!STOP.has(w)&&!/^\d+$/.test(w))}
+function searchEx(q){const t=[...new Set(pt2en(q))];if(!t.length)return EXS.ex.slice(0,60);
+  return EXS.ex.map(x=>{const n=x[1];let sc=0;t.forEach(w=>{if(n.includes(w))sc+=w.length>3?3:1});if(t.every(w=>n.includes(w)))sc+=10;return [sc-n.length/100,x]}).filter(a=>a[0]>1).sort((a,b)=>b[0]-a[0]).slice(0,60).map(a=>a[1])}
+async function openGif(i){
+  GI=i;const e=D.users[U].days[DAY].ex[i];
+  let m=document.getElementById('gp');
+  if(!m){m=document.createElement('div');m.id='gp';m.className='tok';document.body.appendChild(m);
+    m.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev.target===m||(b&&b.dataset.g==='x')){m.hidden=true;return}if(!b)return;
+      const ex=D.users[U].days[DAY].ex[GI];
+      if(b.dataset.g==='rm'){delete ex.g;draft();render();m.hidden=true;setSt('GIF removido (salve para enviar)');return}
+      if(b.dataset.pick){ex.g=b.dataset.pick;draft();render();m.hidden=true;setSt('GIF escolhido (salve para enviar)')}});
+    m.addEventListener('input',ev=>{if(ev.target.id==='gq')paintRes(ev.target.value)});}
+  m.innerHTML=`<div class="tokbox gpb" role="dialog" aria-label="Escolher GIF"><div class="gph"><h3>GIF de “${esc(e.n||'exercício')}”</h3><button class="btn" data-g="x">Fechar</button></div>
+    ${e.g?`<div class="gcur"><img src="${GIFBASE}videos/${esc(e.g)}.gif" alt=""><div><b>GIF atual</b><button class="btn" data-g="rm">Remover GIF</button></div></div>`:''}
+    <input class="f" id="gq" value="${esc(e.n||'')}" placeholder="Busque em português ou inglês: supino, rosca, leg press…" autocomplete="off">
+    <p class="gtr" id="gtr"></p><div class="gres" id="gres"><p class="gtr">Carregando exercícios…</p></div><p class="gcred">GIFs: © Gym visual — gymvisual.com</p></div>`;
+  m.hidden=false;
+  if(!EXS){try{EXS=await (await fetch((HOSTED?'../':SITE)+'exercicios.json',{cache:'no-store'})).json()}catch(err){document.getElementById('gres').innerHTML='<p class="gtr">Não foi possível carregar a lista. Escolha os GIFs pela página de edição do site, com internet.</p>';return}}
+  paintRes(document.getElementById('gq').value);
+}
+function paintRes(q){const r=searchEx(q),t=pt2en(q);
+  document.getElementById('gtr').textContent=t.length?('Buscando por: '+t.join(' ')+' · '+r.length+' resultado'+(r.length===1?'':'s')):'';
+  document.getElementById('gres').innerHTML=r.length?r.map(x=>`<button class="gitem" data-pick="${esc(x[0])}"><img loading="lazy" src="${GIFBASE}images/${esc(x[0])}.jpg" alt=""><span>${esc(x[1])}</span><small>${esc(x[2])} · ${esc(x[3])}</small></button>`).join(''):'<p class="gtr">Nada encontrado. Tente outra palavra, como o aparelho (halter, polia, máquina) ou o nome em inglês.</p>';}
 let pvT;
 function refreshPreview(){clearTimeout(pvT);pvT=setTimeout(()=>{const f=document.getElementById('pv');if(f)f.srcdoc=phoneHTML(D,U,DAY)},250)}
 
@@ -190,6 +229,7 @@ root.addEventListener('click',async e=>{
   if(b.dataset.use){const i=+b.dataset.use,e=D.users[U].days[DAY].ex[i],o=CG[U+':'+e.id];if(o){e.c=String(o.v);draft();render();setSt('Carga atualizada para '+o.v+' kg (salve para enviar)')}return}
   const ex=D.users[U].days[DAY].ex;
   if(b.id==='add'){ex.push({id:nid(),n:'',s:'',r:'',c:''});draft();render();const ins=root.querySelectorAll('.row .nm');ins[ins.length-1]?.focus();return}
+  if(b.dataset.a==='gif'){openGif(+b.closest('.row').dataset.i);return}
   if(b.dataset.a){const i=+b.closest('.row').dataset.i;
     if(b.dataset.a==='x')ex.splice(i,1);
     if(b.dataset.a==='up'&&i>0)[ex[i-1],ex[i]]=[ex[i],ex[i-1]];
@@ -286,6 +326,18 @@ h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
 .tip button{margin-top:8px;border:0;background:none;color:var(--acc);font-weight:800;padding:4px 0}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
+.nm .vc{display:inline-flex;align-items:center;gap:4px;vertical-align:2px;margin-left:4px;font-size:12px;font-weight:800;color:var(--acc);background:var(--g2);border:1.5px solid var(--g3);border-radius:999px;padding:3px 10px;min-height:28px}
+.nm .vc svg{width:11px;height:11px;fill:currentColor}
+.gm{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:grid;place-items:center;padding:20px}
+.gbox{background:#fff;color:var(--ink);border-radius:22px;width:100%;max-width:340px;padding:16px;box-shadow:0 20px 40px -16px rgba(0,0,0,.45)}
+.gbox .gh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.gbox .gh b{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.gbox .gh button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--g2);color:var(--ink);font-size:22px;font-weight:800}
+.gimg{aspect-ratio:1;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;overflow:hidden}
+.gimg img{width:100%;height:100%;object-fit:contain}
+.gbox .sr2{margin:10px 0 0;color:var(--mut);font-weight:700;font-size:14px;text-align:center}.gbox .sr2 b{color:var(--ink)}
+.gbox small{display:block;text-align:center;color:#999;font-size:11px;margin-top:6px}
+
 
 .gate{position:fixed;inset:0;z-index:9;background:var(--g);color:var(--onG);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;cursor:pointer;overflow-y:auto}
 .gate.open img{display:none}.gate.open>b{font-size:30px}
@@ -300,6 +352,7 @@ h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
 
 function phoneApp(D,FORCE,FDAY,HOSTED){
   var DAYS=[['seg','Seg','Segunda'],['ter','Ter','Terça'],['qua','Qua','Quarta'],['qui','Qui','Quinta'],['sex','Sex','Sexta'],['sab','Sáb','Sábado'],['dom','Dom','Domingo']];
+  var GIFBASE='https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/7455efae41b330c265e7cd4b78dfa848e7ce5ebd/';
   var dp=window.__dp||null;
   function instBtn(on){var i=document.getElementById('inst');if(i)i.hidden=!on}
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;instBtn(true)});
@@ -357,7 +410,7 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
     else{
       h+='<p class="sub">'+(d.t?esc(d.t)+' · ':'')+d.ex.length+' exercício'+(d.ex.length>1?'s':'')+'</p>';
       h+=d.ex.map(function(e,i){var c=carga(e),chg=c!==String(e.c||'');
-        return '<div class="card" data-i="'+i+'"><div class="num">'+(i+1)+'</div><div class="nm">'+esc(e.n||'Exercício')+'</div><div class="sr"><b>'+esc(e.s||'–')+'</b> séries × <b>'+esc(e.r||'–')+'</b> reps</div>'+
+        return '<div class="card" data-i="'+i+'"><div class="num">'+(i+1)+'</div><div class="nm">'+esc(e.n||'Exercício')+(e.g?' <button class="vc" data-a="ver" aria-label="Ver como fazer"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</button>':'')+'</div><div class="sr"><b>'+esc(e.s||'–')+'</b> séries × <b>'+esc(e.r||'–')+'</b> reps</div>'+
         '<div class="ld"><label for="c'+i+'">Carga</label><div class="ctl"><button data-a="-" aria-label="Diminuir carga">−</button><div class="box"><input id="c'+i+'" value="'+esc(c)+'" inputmode="decimal" placeholder="—"><em>kg</em></div><button data-a="+" aria-label="Aumentar carga">+</button></div></div>'+
         (chg?'<button class="rs" data-a="r">Voltar à carga original ('+esc(e.c||'vazia')+')</button>':'')+'</div>'}).join('');
     }
@@ -386,6 +439,7 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
     .catch(function(){pushing=false})}
 
   document.addEventListener('click',function(ev){
+    if(ev.target.id==='gm'){ev.target.remove();return}
     if(ev.target.closest('#gate')){
       if(ev.target.closest('#inst')){if(dp){var d=dp;d.prompt();d.userChoice.then(function(r){if(r&&r.outcome==='accepted'){dp=null;instBtn(false)}},function(){})}return}
       goFs();return}
@@ -396,6 +450,9 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
     if(b.dataset.a==='min'){
       if(isFs()){var x=document.exitFullscreen||document.webkitExitFullscreen;try{var q=x&&x.call(document);if(q&&q.catch)q.catch(function(){})}catch(e){}}
       var g=document.getElementById('gate');if(g)g.hidden=false;window.scrollTo(0,0);return}
+    if(b.dataset.a==='gx'){var gm=document.getElementById('gm');if(gm)gm.remove();return}
+    if(b.dataset.a==='ver'){var cv=b.closest('.card'),ev2=D.users[user].days[day].ex[+cv.dataset.i];
+      document.body.insertAdjacentHTML('beforeend','<div class="gm" id="gm"><div class="gbox" role="dialog" aria-label="Como fazer"><div class="gh"><b>'+esc(ev2.n||'Exercício')+'</b><button data-a="gx" aria-label="Fechar">×</button></div><div class="gimg"><img src="'+GIFBASE+'videos/'+esc(ev2.g)+'.gif" alt="Demonstração de '+esc(ev2.n||'')+'"></div><p class="sr2"><b>'+esc(ev2.s||'–')+'</b> séries × <b>'+esc(ev2.r||'–')+'</b> reps</p><small>© Gym visual</small></div></div>');return}
     if(b.dataset.a==='tip'){tipOff=true;put(TK,'1');render();return}
     var card=b.closest('.card');if(!card)return;var i=+card.dataset.i,inp=card.querySelector('input');
     if(b.dataset.a==='r'){var er=D.users[user].days[day].ex[i];ov[key(er)]={v:String(er.c||''),b:String(er.c||''),t:Date.now()};save();pushC();render();toast('Carga original restaurada');return}
