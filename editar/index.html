@@ -525,7 +525,7 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
      '<button class="inst" id="inst"'+(dp?'':' hidden')+'><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v7M8.5 11.5H15.5"/></svg>Modo App</button>';document.body.appendChild(g);gate();
     if(inApk){
       if(location.hash==='#voltar'){g.hidden=true;try{history.replaceState(null,'',location.pathname)}catch(e){}}
-      else{splashT=setTimeout(function(){splashT=null;g.hidden=true},1000);}   /* abertura: 1 s e vai para os treinos */
+      else{splashT=setTimeout(function(){splashT=null;g.hidden=true},2000);}   /* abertura: 2 s e vai para os treinos */
     }}
 }
 
