@@ -30,7 +30,7 @@ h1{font:700 clamp(34px,5vw,48px)/1.05 "Barlow Condensed",sans-serif;margin:0;let
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .days button{padding:0 2px;min-height:56px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700;line-height:1.1}
 .days button small{display:block;font-weight:600;font-size:13px;color:var(--mut)}
-.days button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--onG)}.days button[aria-pressed=true] small{color:inherit;opacity:.9}
+.days button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#111}.days button[aria-pressed=true] small{color:#111;opacity:.85}
 .sheet{background:#fff;margin-top:16px;border:1.5px solid var(--line);border-radius:18px;padding:18px}
 .sheet h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px}
 label.t{display:block;font-size:14px;color:var(--mut);font-weight:600}
@@ -232,9 +232,8 @@ h1{font:700 30px/1 "Barlow Condensed",sans-serif;margin:0}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px max(10px,env(safe-area-inset-left)) 4px}
 .days button{min-height:58px;padding:0;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:800;font-size:15px;line-height:1.1;overflow:hidden}
 .days button small{display:block;font-size:10.5px;font-weight:700;color:var(--mut);margin-top:3px;white-space:nowrap}
-.days button.on{background:var(--g);border-color:var(--g);color:var(--onG)}
-.days button.on small{color:inherit;opacity:.9}
-.days button.on.rest{color:var(--onG)}
+.days button.on,.days button.on.rest{background:var(--g);border-color:var(--g);color:#111}
+.days button.on small{color:#111;opacity:.85}
 .days button.rest{color:var(--mut)}
 .days button.today{border-color:var(--acc)}
 main{padding:6px max(14px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
@@ -265,7 +264,7 @@ h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
 .gate.open img{display:none}.gate.open>b{font-size:30px}
 .gate[hidden]{display:none}
 .gate img{width:112px;height:112px;border-radius:28px;box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}
-.gate>b{font:700 40px/1 "Barlow Condensed",sans-serif}
+.gate>b{color:#111;font:700 40px/1 "Barlow Condensed",sans-serif}
 .gate .go{margin-top:6px;min-height:52px;padding:0 30px;border:0;border-radius:999px;background:var(--pri);color:#fff;font-weight:800;font-size:17px}
 .gate .inst{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:2px solid var(--acc);border-radius:999px;background:rgba(255,255,255,.85);color:var(--acc);font-weight:800}
 .gate .inst svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -308,7 +307,7 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
     x.fillStyle='#cdeed6';x.beginPath();x.moveTo(0,0);x.lineTo(512,0);x.lineTo(0,512);x.fill();
     x.fillStyle='#d0142c';x.beginPath();x.moveTo(512,0);x.lineTo(512,512);x.lineTo(0,512);x.fill();
     x.fillStyle='#2f7a4a';x.font='bold 230px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('L',170,200);
-    x.fillStyle='#ffffff';x.fillText('A',345,330);
+    x.fillStyle='#111111';x.fillText('A',345,330);
     if(HOSTED){ICON='icon-512.png';return}
     var png=c.toDataURL('image/png');ICON=png;
     var ap=document.createElement('link');ap.rel='apple-touch-icon';ap.href=png;document.head.appendChild(ap);
@@ -367,7 +366,7 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
     navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update().catch(function(){});document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')r.update().catch(function(){})})}).catch(function(){});
   }catch(e){}}
   if(canFs){var g=document.createElement('div');g.id='gate';g.className='gate';g.innerHTML=(ICON?'<img src="'+ICON+'" alt="">':'')+'<b>Léo e Anna</b><button class="go">Toque para abrir</button>'+
-     '<button class="inst" id="inst"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v7M8.5 11.5H15.5"/></svg>Adicionar à tela inicial</button>'+
+     '<button class="inst" id="inst"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v7M8.5 11.5H15.5"/></svg>Modo App</button>'+
      '<div class="how" id="how" hidden><p>No Chrome</p><ol><li>Toque nos três pontinhos <b>⋮</b> no canto de cima</li><li>Escolha <b>Adicionar à tela inicial</b></li><li>Confirme em <b>Adicionar</b></li></ol><p>No Samsung Internet</p><ol><li>Toque no menu <b>≡</b> embaixo</li><li>Escolha <b>Adicionar página a</b> → <b>Tela inicial</b></li></ol>Depois é só abrir pelo ícone <b>Léo e Anna</b>.<br><button class="x">Fechar</button></div>';document.body.appendChild(g);gate()}
 }
 
