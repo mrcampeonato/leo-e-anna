@@ -14,6 +14,12 @@ h1{font:700 30px/1 "Barlow Condensed",sans-serif;margin:0}
 .fs[hidden]{display:none}
 .cls{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.8);color:var(--acc);font-weight:800;font-size:14px}
 .cls svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+.ctest{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.4);display:flex;align-items:flex-end}
+.ctest[hidden]{display:none}
+.cbox{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.cbox b{font:700 24px "Barlow Condensed",sans-serif}.cbox p{margin:0 0 4px;color:var(--mut);font-size:14px}
+.cbox button{min-height:50px;border:1.5px solid var(--g3);border-radius:14px;background:var(--g2);font-weight:800;font-size:16px}
+.cbox .cc{background:#fff;border-color:var(--line);color:var(--mut)}
 .who{display:flex;gap:8px}
 .who button{flex:1;min-height:46px;border:0;border-radius:14px 14px 0 0;background:var(--g3);font:700 21px "Barlow Condensed",sans-serif}
 .who button.on{background:var(--bg)}
@@ -132,13 +138,16 @@ h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
     var b=ev.target.closest('button');if(!b)return;
     if(b.dataset.u){user=b.dataset.u;put(UK,user);render();return}
     if(b.dataset.d){day=b.dataset.d;render();window.scrollTo(0,0);return}
-    if(b.dataset.a==='close'){
-      var gone=false;function hid(){if(document.visibilityState==='hidden')gone=true}
-      document.addEventListener('visibilitychange',hid);
-      if(/Android/i.test(navigator.userAgent)){
-        try{location.href='intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;S.browser_fallback_url='+encodeURIComponent(location.href.split('#')[0])+';end'}catch(e){}
-      }
-      setTimeout(function(){document.removeEventListener('visibilitychange',hid);if(!gone)toast('Para sair, use o gesto ou o botão Início do celular')},1200);
+    if(b.dataset.a==='close'){var ct=document.getElementById('ctest');if(ct)ct.hidden=false;return}
+    if(b.dataset.a==='cx'){document.getElementById('ctest').hidden=true;return}
+    if(/^c[1-5]$/.test(b.dataset.a||'')){
+      var HOME='intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;';
+      var m=b.dataset.a;
+      if(m==='c1'){window.close()}
+      if(m==='c2'){try{window.open('','_self')}catch(e){}window.close()}
+      if(m==='c3'){location.href=HOME+'end'}
+      if(m==='c4'){location.href=HOME+'package=com.sec.android.app.launcher;end'}
+      if(m==='c5'){try{history.go(-(history.length-1))}catch(e){}setTimeout(function(){window.close()},150)}
       return}
     if(b.dataset.a==='tip'){tipOff=true;put(TK,'1');render();return}
     var card=b.closest('.card');if(!card)return;var i=+card.dataset.i,inp=card.querySelector('input');
@@ -151,6 +160,7 @@ h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
   ['fullscreenchange','webkitfullscreenchange'].forEach(function(n){document.addEventListener(n,gate)});
   if(!FORCE)setupApp();
   render();
+  if(!FORCE){var ct=document.createElement('div');ct.id='ctest';ct.className='ctest';ct.hidden=true;ct.innerHTML='<div class="cbox"><b>Teste de fechar</b><p>Toque em um método. Se o app não fechar certinho, abra de novo e teste o próximo. Depois me diga qual funcionou.</p>'+[1,2,3,4,5].map(function(n){return '<button data-a="c'+n+'">Método '+n+'</button>'}).join('')+'<button data-a="cx" class="cc">Cancelar</button></div>';document.body.appendChild(ct)}
   sync();
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')sync()});
   if(HOSTED&&!FORCE&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
