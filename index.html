@@ -48,16 +48,6 @@ h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
 .tip button{margin-top:8px;border:0;background:none;color:var(--acc);font-weight:800;padding:4px 0}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
-h1{-webkit-touch-callout:none}
-.pn{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:20px}
-.pnb{background:#fff;color:var(--ink);border-radius:22px;width:100%;max-width:320px;padding:18px}
-.pnb>b{display:block;font:700 24px "Barlow Condensed",sans-serif;margin-bottom:4px}
-.pnb p{margin:0 0 10px;color:var(--mut);font-size:14px}
-.pnb .pne{color:#9b2c33;background:#fdecec;border-radius:10px;padding:8px 12px;font-weight:700}.pnb .pne[hidden]{display:none}
-.pnb input{width:100%;height:54px;border:1.5px solid var(--g3);border-radius:14px;text-align:center;font-size:26px;letter-spacing:8px;font-weight:800}
-.pna{display:flex;gap:8px;margin-top:12px}.pna button{flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800}
-.pna .pok{background:var(--pri);border-color:var(--pri);color:#fff}
-
 .nm .vc{display:inline-flex;align-items:center;gap:4px;vertical-align:2px;margin-left:4px;font-size:12px;font-weight:800;color:var(--acc);background:var(--g2);border:1.5px solid var(--g3);border-radius:999px;padding:3px 10px;min-height:28px}
 .nm .vc svg{width:11px;height:11px;fill:currentColor}
 .gm{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:grid;place-items:center;padding:20px}
@@ -94,7 +84,7 @@ h1{-webkit-touch-callout:none}
   try{ov=JSON.parse(get(KEY))||{}}catch(e){}
   var DK='leoanna-dados';
   if(!FORCE){try{var cc=JSON.parse(get(DK));if(cc&&cc.users&&(cc.ts||0)>(D.ts||0))D=cc}catch(e){}}
-  function sync(){if(FORCE||!HOSTED)return;(tok()?fetch('https://api.github.com/repos/mrcampeonato/leo-e-anna/contents/treinos.json?ref=main&t='+Date.now(),{cache:'no-store',headers:hdr()}).then(function(r){return r.ok?r.json():null}).then(function(j){return j?JSON.parse(b64d(j.content)):null}):fetch('treinos.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null})).then(function(n){if(n&&n.users&&(n.ts||0)!==(D.ts||0)){var first=!D.ts;D=n;put(DK,JSON.stringify(n));render();if(!first)toast('Treino atualizado')}}).catch(function(){})}
+  function sync(){if(FORCE||!HOSTED)return;fetch('treinos.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(n){if(n&&n.users&&(n.ts||0)!==(D.ts||0)){var first=!D.ts;D=n;put(DK,JSON.stringify(n));render();if(!first)toast('Treino atualizado')}}).catch(function(){})}
   user=FORCE||get(UK);if(!D.users[user])user='leo';
   tipOff=get(TK)==='1'||!!FORCE;
   var standalone=(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches))||navigator.standalone===true||/LeoAnnaApp/.test(navigator.userAgent);
@@ -167,30 +157,6 @@ h1{-webkit-touch-callout:none}
       return fetch(CAPI,{method:'PUT',headers:hdr(),body:JSON.stringify({message:'Cargas de '+D.users[user].name,content:b64e(JSON.stringify(rem)),sha:j?j.sha:undefined,branch:'main'})})})
     .then(function(r){pushing=false;if(r.ok){if(pend){pend=false;doPush(0)}}else if((r.status===409||r.status===422)&&n<3){doPush(n+1)}})
     .catch(function(){pushing=false})}
-  /* editor dentro do APK: segurar o título 2 s + PIN */
-  var ADMAPI='https://api.github.com/repos/mrcampeonato/leo-e-anna/contents/admin.json';
-  function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('leoanna:'+t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
-  function pinBox(title,msg,cb){var m=document.getElementById('pn');if(m)m.remove();
-    document.body.insertAdjacentHTML('beforeend','<div class="pn" id="pn"><div class="pnb"><b>'+title+'</b><p>'+msg+'</p><p class="pne" hidden></p><input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" aria-label="PIN"><div class="pna"><button data-p="x">Cancelar</button><button data-p="ok" class="pok">Entrar</button></div></div></div>');
-    m=document.getElementById('pn');var i=m.querySelector('input');setTimeout(function(){i.focus()},60);
-    function go(){var v=i.value.trim();if(!/^\d{4,8}$/.test(v)){err('Use de 4 a 8 números.');return}cb(v,err)}
-    function err(t){var e=m.querySelector('.pne');e.textContent=t;e.hidden=false;i.value='';i.focus()}
-    m.addEventListener('click',function(ev){if(ev.target===m||ev.target.dataset.p==='x'){m.remove();return}if(ev.target.dataset.p==='ok')go()});
-    i.addEventListener('keydown',function(ev){if(ev.key==='Enter')go()});}
-  function abrirEditor(){var m=document.getElementById('pn');if(m)m.remove();location.href='editar/'}
-  function admin(){
-    if(!tok()){toast('Edição disponível só no app instalado');return}
-    fetch(ADMAPI+'?ref=main&t='+Date.now(),{cache:'no-store',headers:hdr()}).then(function(r){if(r.status===404)return null;if(!r.ok)throw 0;return r.json()}).then(function(j){
-      if(!j){ // primeira vez: criar PIN
-        pinBox('Criar PIN de edição','Escolha um PIN de 4 a 8 números. Ele será pedido sempre que alguém tentar abrir a edição.',function(v,err){
-          pinBox('Confirmar PIN','Digite o mesmo PIN de novo.',function(v2,err2){if(v2!==v){err2('Os PINs não são iguais. Tente de novo.');return}
-            sha(v).then(function(h){return fetch(ADMAPI,{method:'PUT',headers:hdr(),body:JSON.stringify({message:'PIN de edição',content:b64e(JSON.stringify({pin:h})),branch:'main'})})}).then(function(r){if(r.ok)abrirEditor();else err2('Não foi possível salvar o PIN. Tente de novo.')},function(){err2('Sem conexão.')})})});
-        return}
-      var want=JSON.parse(b64d(j.content)).pin;
-      pinBox('Edição','Digite o PIN para editar os treinos.',function(v,err){sha(v).then(function(h){if(h===want)abrirEditor();else err('PIN incorreto.')})});
-    }).catch(function(){toast('Sem conexão. Tente de novo com internet.')})}
-  var lp;document.addEventListener('pointerdown',function(ev){if(FORCE||!inApk||!ev.target.closest('h1'))return;clearTimeout(lp);lp=setTimeout(admin,2000)});
-  ['pointerup','pointercancel','pointerleave'].forEach(function(n){document.addEventListener(n,function(){clearTimeout(lp)})});
 
   document.addEventListener('click',function(ev){
     if(ev.target.id==='gm'){ev.target.remove();return}
