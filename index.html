@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#cdeed6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Léo e Anna"><meta name="application-name" content="Léo e Anna"><title>Léo e Anna</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet"><style>:root{color-scheme:light;--bg:#fff;--g:#cdeed6;--g2:#eef9f1;--g3:#a9dcb6;--ink:#1d3326;--mut:#5d7565;--acc:#2f7a4a;--line:#dcefe2;--onG:#1d3326;--tab:#a9dcb6;--onTab:#1d3326;--pri:#2f7a4a}
-body[data-who=anna]{--bg:#ececee;--g:#d0142c;--g2:#fbeaec;--g3:#e9a3ab;--ink:#1c1c1e;--mut:#5f5b5c;--acc:#c8102e;--line:#ddd3d4;--onG:#fff;--tab:#1e1e1e;--onTab:#fff;--pri:#1e1e1e}
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#cdeed6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Léo e Anna"><meta name="application-name" content="Léo e Anna"><title>Léo e Anna</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet"><style>:root{color-scheme:light;--bg:#fff;--g:#cdeed6;--g2:#eef9f1;--g3:#a9dcb6;--ink:#1d3326;--mut:#5d7565;--acc:#2f7a4a;--line:#dcefe2;--onG:#1d3326;--tab:#a9dcb6;--onTab:#1d3326;--pri:#2f7a4a;--sel:#cdeed6}
+body[data-who=anna]{--bg:#ececee;--g:#d0142c;--g2:#fbeaec;--g3:#e9a3ab;--ink:#1c1c1e;--mut:#5f5b5c;--acc:#c8102e;--line:#ddd3d4;--onG:#fff;--tab:#1e1e1e;--onTab:#fff;--pri:#1e1e1e;--sel:#f2939d}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{overscroll-behavior-y:none}
 html,body{background:var(--bg)}
@@ -20,7 +20,7 @@ h1{font:700 30px/1 "Barlow Condensed",sans-serif;margin:0}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px max(10px,env(safe-area-inset-left)) 4px}
 .days button{min-height:58px;padding:0;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:800;font-size:15px;line-height:1.1;overflow:hidden}
 .days button small{display:block;font-size:10.5px;font-weight:700;color:var(--mut);margin-top:3px;white-space:nowrap}
-.days button.on,.days button.on.rest{background:var(--g);border-color:var(--g);color:#111}
+.days button.on,.days button.on.rest{background:var(--sel);border-color:var(--sel);color:#111}
 .days button.on small{color:#111;opacity:.85}
 .days button.rest{color:var(--mut)}
 .days button.today{border-color:var(--acc)}
@@ -91,7 +91,7 @@ h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
     var c=document.createElement('canvas'),x;c.width=c.height=512;x=c.getContext('2d');if(!x)return;
     x.fillStyle='#ffffff';x.fillRect(0,0,512,512);
     x.fillStyle='#cdeed6';x.beginPath();x.moveTo(0,0);x.lineTo(512,0);x.lineTo(0,512);x.fill();
-    x.fillStyle='#d0142c';x.beginPath();x.moveTo(512,0);x.lineTo(512,512);x.lineTo(0,512);x.fill();
+    x.fillStyle='#f2939d';x.beginPath();x.moveTo(512,0);x.lineTo(512,512);x.lineTo(0,512);x.fill();
     x.fillStyle='#2f7a4a';x.font='bold 230px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('L',170,200);
     x.fillStyle='#111111';x.fillText('A',345,330);
     if(HOSTED){ICON='icon-512.png';return}
@@ -106,7 +106,7 @@ h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
     document.body.dataset.who=user;
     var tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=THEME[user][0];
     DAYS.forEach(function(x){if(x[0]===day)dn=x[2]});
-    var h='<header><div class="bar"><h1>Léo e Anna</h1>'+(FORCE||/SamsungBrowser/i.test(navigator.userAgent)?'':'<button class="cls" data-a="close" aria-label="Fechar o app"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Fechar</button>')+'</div><div class="who">'+['leo','anna'].map(function(u){return '<button data-u="'+u+'" class="'+(u===user?'on':'')+'">'+esc(D.users[u].name)+'</button>'}).join('')+'</div></header>';
+    var h='<header><div class="bar"><h1>Léo e Anna</h1>'+(FORCE||!standalone||/SamsungBrowser/i.test(navigator.userAgent)?'':'<button class="cls" data-a="close" aria-label="Fechar o app"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Fechar</button>')+'</div><div class="who">'+['leo','anna'].map(function(u){return '<button data-u="'+u+'" class="'+(u===user?'on':'')+'">'+esc(D.users[u].name)+'</button>'}).join('')+'</div></header>';
     h+='<nav class="days">'+DAYS.map(function(x){var n=(U.days[x[0]]||{ex:[]}).ex.length;return '<button data-d="'+x[0]+'" class="'+(x[0]===day?'on ':'')+(x[0]===today?'today ':'')+(n?'':'rest')+'">'+x[1]+'<small>'+(x[0]===today?'hoje':(n?n+' ex.':'folga'))+'</small></button>'}).join('')+'</nav>';
     h+='<main>';
     if(!standalone&&!canFs&&!tipOff)h+='<div class="tip"><b>Use como app</b>Toque em Compartilhar → “Adicionar à Tela de Início” para abrir sem as barras do navegador.<br><button data-a="tip">Entendi</button></div>';
