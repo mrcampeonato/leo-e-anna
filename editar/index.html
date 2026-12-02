@@ -326,7 +326,7 @@ h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
 .tip button{margin-top:8px;border:0;background:none;color:var(--acc);font-weight:800;padding:4px 0}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
-h1{-webkit-touch-callout:none}
+h1,.gate>b,.gate>img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;touch-action:none}
 .pn{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:20px}
 .pnb{background:#fff;color:var(--ink);border-radius:22px;width:100%;max-width:320px;padding:18px}
 .pnb>b{display:block;font:700 24px "Barlow Condensed",sans-serif;margin-bottom:4px}
@@ -458,20 +458,33 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
     m.addEventListener('click',function(ev){if(ev.target===m||ev.target.dataset.p==='x'){m.remove();var gg=document.getElementById('gate');if(gg&&inApk)gg.hidden=true;return}if(ev.target.dataset.p==='ok')go()});
     i.addEventListener('keydown',function(ev){if(ev.key==='Enter')go()});}
   function abrirEditor(){var m=document.getElementById('pn');if(m)m.remove();location.href='editar/'}
+  var ADM;   /* undefined = ainda não sei; null = sem PIN; texto = PIN (embaralhado) */
+  function fetchAdm(){return fetch(ADMAPI+'?ref=main&t='+Date.now(),{cache:'no-store',headers:hdr()}).then(function(r){if(r.status===404)return null;if(!r.ok)throw 0;return r.json()}).then(function(j){ADM=j?JSON.parse(b64d(j.content)).pin:null;return ADM})}
   function admin(){
     if(!tok()){toast('Edição disponível só no app instalado');return}
-    fetch(ADMAPI+'?ref=main&t='+Date.now(),{cache:'no-store',headers:hdr()}).then(function(r){if(r.status===404)return null;if(!r.ok)throw 0;return r.json()}).then(function(j){
-      if(!j){ // primeira vez: criar PIN
-        pinBox('Criar PIN de edição','Escolha um PIN de 4 a 8 números. Ele será pedido sempre que alguém tentar abrir a edição.',function(v,err){
-          pinBox('Confirmar PIN','Digite o mesmo PIN de novo.',function(v2,err2){if(v2!==v){err2('Os PINs não são iguais. Tente de novo.');return}
-            sha(v).then(function(h){return fetch(ADMAPI,{method:'PUT',headers:hdr(),body:JSON.stringify({message:'PIN de edição',content:b64e(JSON.stringify({pin:h})),branch:'main'})})}).then(function(r){if(r.ok)abrirEditor();else err2('Não foi possível salvar o PIN. Tente de novo.')},function(){err2('Sem conexão.')})})});
-        return}
-      var want=JSON.parse(b64d(j.content)).pin;
-      pinBox('Edição','Digite o PIN para editar os treinos.',function(v,err){sha(v).then(function(h){if(h===want)abrirEditor();else err('PIN incorreto.')})});
-    }).catch(function(){toast('Sem conexão. Tente de novo com internet.')})}
-  var lp,lpFired=false;document.addEventListener('pointerdown',function(ev){if(FORCE||!inApk||!ev.target.closest('h1,.gate>b'))return;clearTimeout(lp);lpFired=false;lp=setTimeout(function(){lpFired=true;admin()},2000)});
+    if(ADM===undefined){fetchAdm().then(admin,function(){toast('Sem conexão. Tente de novo com internet.')});return}
+    if(ADM===null){ // primeira vez: criar PIN
+      pinBox('Criar PIN de edição','Escolha um PIN de 4 a 8 números. Ele será pedido sempre que alguém tentar abrir a edição.',function(v,err){
+        pinBox('Confirmar PIN','Digite o mesmo PIN de novo.',function(v2,err2){if(v2!==v){err2('Os PINs não são iguais. Tente de novo.');return}
+          sha(v).then(function(h){return fetch(ADMAPI,{method:'PUT',headers:hdr(),body:JSON.stringify({message:'PIN de edição',content:b64e(JSON.stringify({pin:h})),branch:'main'})}).then(function(r){if(r.ok){ADM=h;abrirEditor()}else err2('Não foi possível salvar o PIN. Tente de novo.')})},function(){err2('Sem conexão.')})})});
+      return}
+    pinBox('Edição','Digite o PIN para editar os treinos.',function(v,err){sha(v).then(function(h){if(h===ADM)abrirEditor();else fetchAdm().then(function(){if(h===ADM)abrirEditor();else err('PIN incorreto.')},function(){err('PIN incorreto.')})})});
+  }
+  /* segurar 2 s no título ou no ícone: abre o PIN com o dedo ainda na tela */
+  var lp=null,lpFired=false,sx=0,sy=0,splashT=null;
+  function stopSplash(){if(splashT){clearTimeout(splashT);splashT=null}}
+  function lpTarget(t){return !FORCE&&inApk&&t&&t.closest&&t.closest('h1,.gate>b,.gate>img')}
+  function lpStart(x,y){clearTimeout(lp);lpFired=false;sx=x;sy=y;lp=setTimeout(function(){lp=null;lpFired=true;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}admin()},2000)}
+  function lpStop(){clearTimeout(lp);lp=null}
+  document.addEventListener('touchstart',function(ev){if(!lpTarget(ev.target))return;var t=ev.touches[0];stopSplash();lpStart(t.clientX,t.clientY)},{passive:true});
+  document.addEventListener('touchmove',function(ev){if(!lp)return;var t=ev.touches[0];if(Math.abs(t.clientX-sx)>12||Math.abs(t.clientY-sy)>12)lpStop()},{passive:true});
+  document.addEventListener('touchend',function(ev){lpStop();if(lpFired){ev.preventDefault();setTimeout(function(){lpFired=false},400)}},{passive:false});
+  document.addEventListener('touchcancel',lpStop);
+  document.addEventListener('mousedown',function(ev){if(ev.sourceCapabilities&&ev.sourceCapabilities.firesTouchEvents)return;if(!lpTarget(ev.target))return;stopSplash();lpStart(ev.clientX,ev.clientY)});
+  document.addEventListener('mouseup',function(){if(lp)lpStop();if(lpFired)setTimeout(function(){lpFired=false},400)});
+  document.addEventListener('contextmenu',function(ev){if(lpTarget(ev.target))ev.preventDefault()});
   document.addEventListener('click',function(ev){if(lpFired){lpFired=false;ev.stopPropagation();ev.preventDefault()}},true);
-  ['pointerup','pointercancel','pointerleave'].forEach(function(n){document.addEventListener(n,function(){clearTimeout(lp);if(lpFired)setTimeout(function(){lpFired=false},500)})});
+  if(inApk&&!FORCE&&tok())fetchAdm().catch(function(){});
 
   document.addEventListener('click',function(ev){
     if(ev.target.id==='gm'){ev.target.remove();return}
@@ -512,8 +525,7 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
      '<button class="inst" id="inst"'+(dp?'':' hidden')+'><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v7M8.5 11.5H15.5"/></svg>Modo App</button>';document.body.appendChild(g);gate();
     if(inApk){
       if(location.hash==='#voltar'){g.hidden=true;try{history.replaceState(null,'',location.pathname)}catch(e){}}
-      else{var splash=setTimeout(function(){g.hidden=true},1000);   /* abertura: 1 s e vai para os treinos */
-        g.addEventListener('pointerdown',function(){clearTimeout(splash)});}   /* segurando o título, espera o PIN */
+      else{splashT=setTimeout(function(){splashT=null;g.hidden=true},1000);}   /* abertura: 1 s e vai para os treinos */
     }}
 }
 
