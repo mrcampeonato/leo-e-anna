@@ -45,6 +45,9 @@ input.f:focus{border-color:var(--g3);background:var(--g2)}
 .row{transition:background .15s}
 .row.drag{background:var(--g2);border-radius:12px;box-shadow:0 8px 20px -10px rgba(0,0,0,.3);position:relative;z-index:1}
 body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
+.cg{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--g2);border-radius:10px;padding:6px 10px;font-size:14px}
+.cg[hidden]{display:none}.cg b{color:var(--acc)}
+.cg button{min-height:34px;padding:0 12px;border-radius:9px;border:1.5px solid var(--acc);background:#fff;color:var(--acc);font-weight:800;font-size:13px}
 .hint{font-size:13px;color:var(--mut);margin:6px 0 0}
 .n{font:700 20px "Barlow Condensed",sans-serif;color:var(--acc);text-align:center}
 .tools{display:flex;gap:4px}
@@ -79,7 +82,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style></head><body>
 <div id="root"></div>
-<script type="application/json" id="data">{"ts":1796217698836,"users":{"leo":{"name":"Léo","days":{"seg":{"t":"SUPERIOR","ex":[{"id":"mx5h6gjaqhup","n":"Puxada Aberta","s":"3","r":"10-12","c":"15"},{"id":"mx5ivjz9tzix","n":"Supino Reto com halteres","s":"3","r":"10-12","c":"10"},{"id":"mx5h7y39flw8","n":"Elevação lateral","s":"3","r":"10-12","c":"4"},{"id":"mx5h6vxazm9w","n":"Biceps Rosca","s":"3","r":"10-12","c":"5"},{"id":"mx5h7fud91dl","n":"Triceps Francês com halter","s":"3","r":"10-12","c":"12"},{"id":"mx5h92tpcyq2","n":"Abdominal solo infra ","s":"3","r":"10-12","c":"-"}]},"ter":{"t":"HIIT - TABATA","ex":[{"id":"mx5h4qbjbgd7","n":"Cardio 60/30","s":"","r":"","c":""}]},"qua":{"t":"FUTEBOL","ex":[{"id":"mx5h568u1l4o","n":"Futebol","s":"","r":"","c":""}]},"qui":{"t":"INFERIOR","ex":[{"id":"mx5hsbf7ipvk","n":"Agachamento","s":"4","r":"10-12","c":"-"},{"id":"mx5haqvi8q96","n":"Leg Press 45","s":"4","r":"10-12","c":"20"},{"id":"mx5i4soaiahv","n":"Avanço/Afundo","s":"4","r":"10-12","c":"5"},{"id":"mx5hrxejw5a0","n":"Cadeira Flexora","s":"4","r":"10-12","c":"25"},{"id":"mx5hd92546lf","n":"Panturrilha","s":"4","r":"10-12","c":"10"}]},"sex":{"t":"FULLBODY","ex":[{"id":"mx5i6ho9sozm","n":"Stiff com halteres","s":"3","r":"10-12","c":""},{"id":"mx5iohzqdnl3","n":"Remada Máquina","s":"3","r":"10-12","c":""},{"id":"mx5i62t583n5","n":"Crucifixo Máquina","s":"3","r":"10-12","c":"20"},{"id":"mx5imh1qlp57","n":"Desenvolvimento","s":"3","r":"10-12","c":""},{"id":"mx5ipfcvcdqy","n":"Abdominal Supra Solo","s":"3","r":"10-12","c":"-"}]},"sab":{"t":"","ex":[]},"dom":{"t":"","ex":[]}}},"anna":{"name":"Anna","days":{"seg":{"t":"SUPERIOR","ex":[{"id":"mx658jof642c","n":"Puxada aberta","s":"3","r":"10-12","c":""},{"id":"mx659f4i5cec","n":"Supino reto com halteres","s":"3","r":"10-12","c":""},{"id":"mx659ucfrv5i","n":"Elevação latera","s":"3","r":"10-12","c":""},{"id":"mx65a7avpwe8","n":"Rosca direta","s":"3","r":"10-12","c":""},{"id":"mx65al1a4szy","n":"Prancha abdominal","s":"3","r":"40\"-60\"","c":""}]},"ter":{"t":"HIIT - TABATA","ex":[{"id":"mx65hwdu9ybx","n":"Cardio 60/30","s":"","r":"","c":""}]},"qua":{"t":"INFERIOR","ex":[{"id":"mx65m6588t2k","n":"Agachamento cálice com halter","s":"3","r":"10-12","c":""},{"id":"mx65mvsj6aln","n":"Elevação pélvica no solo","s":"3","r":"10-12","c":""}]},"qui":{"t":"HIIT - TABATA","ex":[{"id":"mx65i2uiwtf0","n":"Cardio 60/30","s":"","r":"","c":""}]},"sex":{"t":"","ex":[]},"sab":{"t":"","ex":[]},"dom":{"t":"","ex":[]}}}}}</script>
+<script type="application/json" id="data">{"ts":1796217982334,"users":{"leo":{"name":"Léo","days":{"seg":{"t":"SUPERIOR","ex":[{"id":"mx5h6gjaqhup","n":"Puxada Aberta","s":"3","r":"10-12","c":"15"},{"id":"mx5ivjz9tzix","n":"Supino Reto com halteres","s":"3","r":"10-12","c":"10"},{"id":"mx5h7y39flw8","n":"Elevação lateral","s":"3","r":"10-12","c":"4"},{"id":"mx5h6vxazm9w","n":"Biceps Rosca","s":"3","r":"10-12","c":"5"},{"id":"mx5h7fud91dl","n":"Triceps Francês com halter","s":"3","r":"10-12","c":"12"},{"id":"mx5h92tpcyq2","n":"Abdominal solo infra ","s":"3","r":"10-12","c":"-"}]},"ter":{"t":"HIIT - TABATA","ex":[{"id":"mx5h4qbjbgd7","n":"Cardio 60/30","s":"","r":"","c":""}]},"qua":{"t":"FUTEBOL","ex":[{"id":"mx5h568u1l4o","n":"Futebol","s":"","r":"","c":""}]},"qui":{"t":"INFERIOR","ex":[{"id":"mx5hsbf7ipvk","n":"Agachamento","s":"4","r":"10-12","c":"-"},{"id":"mx5haqvi8q96","n":"Leg Press 45","s":"4","r":"10-12","c":"20"},{"id":"mx5i4soaiahv","n":"Avanço/Afundo","s":"4","r":"10-12","c":"5"},{"id":"mx5hrxejw5a0","n":"Cadeira Flexora","s":"4","r":"10-12","c":"25"},{"id":"mx5hd92546lf","n":"Panturrilha","s":"4","r":"10-12","c":"10"}]},"sex":{"t":"FULLBODY","ex":[{"id":"mx5i6ho9sozm","n":"Stiff com halteres","s":"3","r":"10-12","c":""},{"id":"mx5iohzqdnl3","n":"Remada Máquina","s":"3","r":"10-12","c":""},{"id":"mx5i62t583n5","n":"Crucifixo Máquina","s":"3","r":"10-12","c":"20"},{"id":"mx5imh1qlp57","n":"Desenvolvimento","s":"3","r":"10-12","c":""},{"id":"mx5ipfcvcdqy","n":"Abdominal Supra Solo","s":"3","r":"10-12","c":"-"}]},"sab":{"t":"","ex":[]},"dom":{"t":"","ex":[]}}},"anna":{"name":"Anna","days":{"seg":{"t":"SUPERIOR","ex":[{"id":"mx658jof642c","n":"Puxada aberta","s":"3","r":"10-12","c":""},{"id":"mx659f4i5cec","n":"Supino reto com halteres","s":"3","r":"10-12","c":""},{"id":"mx659ucfrv5i","n":"Elevação latera","s":"3","r":"10-12","c":""},{"id":"mx65a7avpwe8","n":"Rosca direta","s":"3","r":"10-12","c":""},{"id":"mx65al1a4szy","n":"Prancha abdominal","s":"3","r":"40\"-60\"","c":""}]},"ter":{"t":"HIIT - TABATA","ex":[{"id":"mx65hwdu9ybx","n":"Cardio 60/30","s":"","r":"","c":""}]},"qua":{"t":"INFERIOR","ex":[{"id":"mx65m6588t2k","n":"Agachamento cálice com halter","s":"3","r":"10-12","c":""},{"id":"mx65mvsj6aln","n":"Elevação pélvica no solo","s":"3","r":"10-12","c":""},{"id":"mx65s5itnm83","n":"Agachamento banco","s":"3","r":"10-12","c":""},{"id":"mx65swoo5lgi","n":"Afundo","s":"3","r":"10-12","c":""},{"id":"mx65pn6w0dva","n":"Panturrilha","s":"3","r":"10-12","c":""}]},"qui":{"t":"HIIT - TABATA","ex":[{"id":"mx65i2uiwtf0","n":"Cardio 60/30","s":"","r":"","c":""}]},"sex":{"t":"","ex":[]},"sab":{"t":"","ex":[]},"dom":{"t":"","ex":[]}}}}}</script>
 <script id="app">
 {
 const DAYS=[['seg','Seg','Segunda'],['ter','Ter','Terça'],['qua','Qua','Quarta'],['qui','Qui','Quinta'],['sex','Sex','Sexta'],['sab','Sáb','Sábado'],['dom','Dom','Domingo']];
@@ -125,6 +128,7 @@ function render(){
       <input class="f" data-f="r" value="${esc(e.r)}" placeholder="Reps" aria-label="Repetições">
       <input class="f" data-f="c" value="${esc(e.c)}" placeholder="Carga" inputmode="decimal" aria-label="Carga em kg">
       <span class="tools"><button class="ic" data-a="up" aria-label="Subir">${svg('up')}</button><button class="ic" data-a="dn" aria-label="Descer">${svg('dn')}</button><button class="ic del" data-a="x" aria-label="Remover">${svg('x')}</button></span>
+      <div class="cg" id="cg-${i}"></div>
      </div>`).join(''):`<div class="empty">Nenhum exercício — no celular este dia aparece como descanso.</div>`}</div>
     ${day.ex.length>1?`<p class="hint">Para reordenar, arraste pelos pontinhos ao lado do número ou use as setas.</p>`:''}
     <button class="add" id="add">+ Adicionar exercício</button>
@@ -140,6 +144,27 @@ function render(){
    <div class="fb" id="fb"><p class="note">Este visualizador não permite baixar arquivos. Copie o código abaixo, cole num arquivo chamado <b>treino.html</b> e abra no celular.</p><textarea id="fbt" readonly></textarea><button class="btn" id="fbc">Copiar código</button></div>
   </aside></main>`;
   refreshPreview();
+  paintCargas();
+}
+/* cargas ajustadas no celular (cargas.json no GitHub) */
+let CG={};
+function paintCargas(){
+  const ex=D.users[U].days[DAY].ex;
+  ex.forEach((e,i)=>{const el=document.getElementById('cg-'+i);if(!el)return;
+    const o=CG[U+':'+e.id],base=String(e.c||'');
+    if(o&&o.b===base&&String(o.v)!==base&&String(o.v)!==''){
+      const quando=o.t?new Date(o.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+      el.innerHTML=`<span>No celular ${esc(D.users[U].name)} usa <b>${esc(o.v)} kg</b>${quando?' · '+esc(quando):''}</span><button data-use="${i}">Usar como carga</button>`;el.hidden=false;
+    }else{el.innerHTML='';el.hidden=true}
+  });
+}
+async function loadCargas(){
+  if(!HOSTED)return;
+  try{const tk=getTok();
+    const r=await fetch(`https://api.github.com/repos/${REPO}/contents/cargas.json?ref=main&t=${Date.now()}`,{cache:'no-store',headers:Object.assign({Accept:'application/vnd.github+json'},tk?{Authorization:'Bearer '+tk}:{})});
+    if(r.status===404){CG={};paintCargas();return}
+    if(!r.ok)return;const j=await r.json();CG=JSON.parse(b64d(j.content))||{};paintCargas();
+  }catch(e){}
 }
 let pvT;
 function refreshPreview(){clearTimeout(pvT);pvT=setTimeout(()=>{const f=document.getElementById('pv');if(f)f.srcdoc=phoneHTML(D,U,DAY)},250)}
@@ -162,6 +187,7 @@ root.addEventListener('click',async e=>{
   if(b.dataset.u){U=b.dataset.u;render();return}
   if(b.dataset.d){DAY=b.dataset.d;render();return}
   if(b.dataset.cp){copyDay(b.dataset.cp,DAY);return}
+  if(b.dataset.use){const i=+b.dataset.use,e=D.users[U].days[DAY].ex[i],o=CG[U+':'+e.id];if(o){e.c=String(o.v);draft();render();setSt('Carga atualizada para '+o.v+' kg (salve para enviar)')}return}
   const ex=D.users[U].days[DAY].ex;
   if(b.id==='add'){ex.push({id:nid(),n:'',s:'',r:'',c:''});draft();render();const ins=root.querySelectorAll('.row .nm');ins[ins.length-1]?.focus();return}
   if(b.dataset.a){const i=+b.closest('.row').dataset.i;
@@ -260,6 +286,20 @@ h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
 .tip button{margin-top:8px;border:0;background:none;color:var(--acc);font-weight:800;padding:4px 0}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
+h1{-webkit-touch-callout:none}
+.kd{position:fixed;inset:0;z-index:12;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
+.kd[hidden]{display:none}
+.kbox{background:#fff;color:var(--ink);width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.kbox>b{display:block;font:700 24px "Barlow Condensed",sans-serif;margin-bottom:4px}
+.kbox p{margin:0 0 10px;color:var(--mut);font-size:14px}
+.kbox .kerr{color:#9b2c33;background:#fdecec;border-radius:10px;padding:10px 12px;font-weight:700}
+.kbox .kerr[hidden]{display:none}
+.kpw{position:relative}.kpw input{width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 52px 0 12px;font:15px ui-monospace,monospace}
+.kpw button{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:var(--mut)}
+.kpw svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kacts button{min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800}
+.kacts .kok{background:var(--pri);border-color:var(--pri);color:#fff}
 .gate{position:fixed;inset:0;z-index:9;background:var(--g);color:var(--onG);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;cursor:pointer;overflow-y:auto}
 .gate.open img{display:none}.gate.open>b{font-size:30px}
 .gate[hidden]{display:none}
@@ -336,7 +376,43 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
     h+='</main><div class="toast" id="toast" role="status"></div>';
     document.getElementById('app').innerHTML=h;
   }
-  function setC(i,v){var e=D.users[user].days[day].ex[i];ov[key(e)]={v:String(v),b:String(e.c||'')};save()}
+  function setC(i,v){var e=D.users[user].days[day].ex[i];ov[key(e)]={v:String(v),b:String(e.c||''),t:Date.now()};save();pushC()}
+  /* cargas no GitHub (cargas.json) */
+  var TOKK='leoanna-token',CAPI='https://api.github.com/repos/mrcampeonato/leo-e-anna/contents/cargas.json';
+  function tok(){return get(TOKK)||''}
+  function b64d(b){var bin=atob(b.replace(/\s/g,''));var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+  function b64e(str){var by=new TextEncoder().encode(str),bin='';for(var i=0;i<by.length;i+=8192)bin+=String.fromCharCode.apply(null,by.subarray(i,i+8192));return btoa(bin)}
+  function mergeC(into,from){var ch=false;for(var k in from){var a=into[k],b=from[k];if(!b||typeof b!=='object')continue;if(!a||(b.t||0)>(a.t||0)){into[k]=b;ch=true}}return ch}
+  function hdr(){return {Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json'}}
+  function pullC(){if(FORCE||!HOSTED)return;
+    var p=tok()?fetch(CAPI+'?ref=main&t='+Date.now(),{cache:'no-store',headers:hdr()}).then(function(r){return r.ok?r.json():null}).then(function(j){return j?JSON.parse(b64d(j.content)):null})
+      :fetch('cargas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null});
+    p.then(function(rem){if(rem&&mergeC(ov,rem)){save();if(!document.activeElement||document.activeElement.tagName!=='INPUT')render()}}).catch(function(){})}
+  var pushT,pushing=false,pend=false;
+  function pushC(){if(FORCE||!HOSTED||!tok())return;clearTimeout(pushT);pushT=setTimeout(function(){doPush(0)},1200)}
+  function doPush(n){if(pushing){pend=true;return}pushing=true;var j0;
+    fetch(CAPI+'?ref=main&t='+Date.now(),{cache:'no-store',headers:hdr()}).then(function(r){if(r.status===404)return null;if(!r.ok)throw r.status;return r.json()}).then(function(j){j0=j;
+      var rem=j?JSON.parse(b64d(j.content)):{},orig=JSON.stringify(rem);mergeC(rem,ov);mergeC(ov,rem);save();if(JSON.stringify(rem)===orig)return {ok:true,skip:true};
+      return fetch(CAPI,{method:'PUT',headers:hdr(),body:JSON.stringify({message:'Cargas de '+D.users[user].name,content:b64e(JSON.stringify(rem)),sha:j?j.sha:undefined,branch:'main'})})})
+    .then(function(r){pushing=false;if(r.ok){if(pend){pend=false;doPush(0)}}else if((r.status===409||r.status===422)&&n<3){doPush(n+1)}})
+    .catch(function(){pushing=false})}
+  /* chave neste celular: segurar o título por 2 s */
+  var EYE='<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',EYE_OFF='<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  function keyBox(err){var m=document.getElementById('kd');if(!m){m=document.createElement('div');m.id='kd';m.className='kd';document.body.appendChild(m)}
+    var has=tok();
+    m.innerHTML='<div class="kbox"><b>Enviar cargas ao GitHub</b><p>'+(has?'Este celular já envia as cargas. Cole outra chave para trocar.':'Cole a mesma chave da página de edição. Depois disso, toda carga ajustada aqui vai para o GitHub.')+'</p><p class="kerr"'+(err?'':' hidden')+'>'+esc(err||'')+'</p><div class="kpw"><input type="password" value="'+esc(has)+'" placeholder="github_pat_…" autocomplete="off" spellcheck="false" aria-label="Chave"><button data-k="eye" aria-label="Mostrar chave">'+EYE+'</button></div><div class="kacts"><button data-k="ok" class="kok">Salvar chave</button>'+(has?'<button data-k="rm">Remover</button>':'')+'<button data-k="x">Fechar</button></div></div>';
+    m.hidden=false}
+  function checkKey(v){return fetch('https://api.github.com/repos/mrcampeonato/leo-e-anna',{headers:{Authorization:'Bearer '+v,Accept:'application/vnd.github+json'},cache:'no-store'}).then(function(r){if(r.status===401)return 'A chave está errada ou expirou.';if(!r.ok)return 'A chave não tem acesso ao repositório leo-e-anna.';return ''},function(){return 'Sem conexão. Tente de novo com internet.'})}
+  document.addEventListener('click',function(ev){var b=ev.target.closest('#kd button');var m=document.getElementById('kd');if(!m)return;
+    if(ev.target===m){m.hidden=true;return}if(!b)return;ev.stopPropagation();var inp=m.querySelector('input');
+    if(b.dataset.k==='eye'){var sh=inp.type==='password';inp.type=sh?'text':'password';b.innerHTML=sh?EYE_OFF:EYE;return}
+    if(b.dataset.k==='x'){m.hidden=true;return}
+    if(b.dataset.k==='rm'){put(TOKK,'');try{localStorage.removeItem(TOKK)}catch(e){}m.hidden=true;toast('Chave removida');return}
+    if(b.dataset.k==='ok'){var v=inp.value.trim();if(!v)return;b.disabled=true;b.textContent='Verificando…';
+      checkKey(v).then(function(bad){if(bad){keyBox(bad);m.querySelector('input').value=v;return}put(TOKK,v);m.hidden=true;toast('Cargas ligadas ao GitHub');doPush(0)})}
+  },true);
+  var lp;document.addEventListener('pointerdown',function(ev){if(FORCE||!HOSTED||!ev.target.closest('h1'))return;clearTimeout(lp);lp=setTimeout(function(){keyBox()},2000)});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(n){document.addEventListener(n,function(){clearTimeout(lp)})});
   document.addEventListener('click',function(ev){
     if(ev.target.closest('#gate')){
       if(ev.target.closest('#inst')){if(dp){var d=dp;d.prompt();d.userChoice.then(function(r){if(r&&r.outcome==='accepted'){dp=null;instBtn(false)}},function(){})}return}
@@ -350,17 +426,18 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
       var g=document.getElementById('gate');if(g)g.hidden=false;window.scrollTo(0,0);return}
     if(b.dataset.a==='tip'){tipOff=true;put(TK,'1');render();return}
     var card=b.closest('.card');if(!card)return;var i=+card.dataset.i,inp=card.querySelector('input');
-    if(b.dataset.a==='r'){delete ov[key(D.users[user].days[day].ex[i])];save();render();toast('Carga original restaurada');return}
+    if(b.dataset.a==='r'){var er=D.users[user].days[day].ex[i];ov[key(er)]={v:String(er.c||''),b:String(er.c||''),t:Date.now()};save();pushC();render();toast('Carga original restaurada');return}
     var n=parseFloat(String(inp.value).replace(',','.'));if(isNaN(n))n=0;
     n=Math.max(0,n+(b.dataset.a==='+'?1:-1));var s=String(Math.round(n*10)/10).replace('.',',');
-    inp.value=s;setC(i,s);toast('Carga salva no aparelho');
+    inp.value=s;setC(i,s);toast(tok()?'Carga salva':'Carga salva no aparelho');
   });
-  document.addEventListener('change',function(ev){var t=ev.target;if(t.tagName!=='INPUT')return;var c=t.closest('.card');if(!c)return;setC(+c.dataset.i,t.value.trim());render();toast('Carga salva no aparelho')});
+  document.addEventListener('change',function(ev){var t=ev.target;if(t.tagName!=='INPUT'||t.closest('#kd'))return;var c=t.closest('.card');if(!c)return;setC(+c.dataset.i,t.value.trim());render();toast(tok()?'Carga salva':'Carga salva no aparelho')});
   ['fullscreenchange','webkitfullscreenchange'].forEach(function(n){document.addEventListener(n,gate)});
   if(!FORCE)setupApp();
   render();
-  sync();
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')sync()});
+  sync();pullC();
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){sync();pullC()}});
+  setInterval(function(){if(document.visibilityState==='visible')pullC()},60000);
   if(HOSTED&&!FORCE&&'serviceWorker' in navigator){try{
     var hadCtl=!!navigator.serviceWorker.controller,reloaded=false;
     navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl&&!reloaded){reloaded=true;location.reload()}});
@@ -461,7 +538,9 @@ if(HOSTED){document.title='Léo e Anna · Editar';}
 window.__site={phoneHTML,cleanData};
 render();
 setSt(D.ts?'':'Comece escolhendo a pessoa e o dia');
-if(HOSTED){loadRemote();if(!getTok())setTimeout(showTok,400)}
+if(HOSTED){loadRemote().then(loadCargas);if(!getTok())setTimeout(showTok,400);
+  setInterval(()=>{if(document.visibilityState==='visible')loadCargas()},getTok()?20000:120000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadCargas()});}
 }
 </script>
 </body></html>
