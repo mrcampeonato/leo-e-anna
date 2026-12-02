@@ -63,6 +63,11 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .tokbox{background:#fff;border-radius:18px;padding:20px;max-width:460px;width:100%;max-height:90vh;overflow:auto}
 .tokbox h3{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
 .tokbox p{margin:0 0 12px;color:var(--mut)}
+.pw{position:relative}.pw input{padding-right:52px;font-family:ui-monospace,monospace;font-size:15px}
+.eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--mut);cursor:pointer}
+.eye svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tokbox .err{color:#9b2c33;background:#fdecec;border-radius:10px;padding:10px 12px;font-weight:600}
+.tokbox .err[hidden]{display:none}
 .tokacts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .tokbox summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:32px}
 .tokbox ol{padding-left:20px;margin:8px 0 0}.tokbox li{margin:4px 0}.tokbox a{color:var(--acc);overflow-wrap:anywhere}
@@ -382,41 +387,68 @@ async function loadRemote(){
     else{D=n;dirty=false;render();setSt('Treinos carregados')}
   }catch(e){setSt('Sem conexão com o GitHub — mostrando a última versão deste aparelho')}
 }
+const ERR={
+  401:'O GitHub não aceitou esta chave: ela está errada ou expirou. Gere uma nova e cole aqui.',
+  403:'A chave não tem permissão para gravar. No GitHub, edite a chave e em Repository permissions marque Contents: Read and write.',
+  404:'A chave não tem acesso ao repositório leo-e-anna. No GitHub, edite a chave e em Repository access escolha Only select repositories → leo-e-anna.',
+  net:'Sem conexão com o GitHub. Confira a internet e tente de novo.'};
 async function saveGitHub(){
-  const tk=getTok();if(!tk){showTok();setSt('Cole sua chave para salvar');return}
+  const tk=getTok();if(!tk){showTok();setSt('Cadastre sua chave para salvar');return}
   setSt('Enviando…');D.ts=Date.now();
   const content=b64e(JSON.stringify(cleanData(D)));
-  for(let a=0;a<2;a++){
+  let last='';
+  for(let a=0;a<3;a++){
+    let r;
     try{
       if(!SHA||a)await fetchRemote().catch(()=>{});
-      const r=await fetch(`https://api.github.com/repos/${REPO}/contents/treinos.json`,{method:'PUT',headers:{Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'},body:JSON.stringify({message:'Atualiza treinos',content,sha:SHA||undefined,branch:'main'})});
-      if(r.ok){const j=await r.json();SHA=j.content&&j.content.sha;dirty=false;try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){}setSt('Salvo e enviado. Aparece no celular em cerca de 1 minuto.');return}
-      if(r.status===401||r.status===403||r.status===404){setSt('A chave não foi aceita (expirou ou falta permissão). Confira a chave.');showTok();return}
-      if(r.status!==409&&r.status!==422)break;
-    }catch(e){break}
+      r=await fetch(`https://api.github.com/repos/${REPO}/contents/treinos.json`,{method:'PUT',headers:{Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'},body:JSON.stringify({message:'Atualiza treinos',content,sha:SHA||undefined,branch:'main'})});
+    }catch(e){last=ERR.net;break}
+    if(r.ok){const j=await r.json().catch(()=>({}));SHA=j.content&&j.content.sha;dirty=false;try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){}setSt('Salvo e enviado. Aparece no celular em cerca de 1 minuto.');return}
+    if(ERR[r.status]){const msg=ERR[r.status];setSt(msg);showTok(msg);return}
+    if(r.status!==409&&r.status!==422){const j=await r.json().catch(()=>({}));last='O GitHub respondeu erro '+r.status+(j.message?': '+j.message:'')+'.';break}
   }
-  setSt('Não foi possível enviar agora; as alterações estão guardadas neste aparelho.');
+  setSt((last||'Não foi possível enviar agora.')+' As alterações estão guardadas neste aparelho.');
 }
-function showTok(){
+async function checkTok(v){
+  try{const r=await fetch(`https://api.github.com/repos/${REPO}`,{headers:{Authorization:'Bearer '+v,Accept:'application/vnd.github+json'},cache:'no-store'});
+    if(r.status===401)return ERR[401];
+    if(r.status===404||r.status===403)return ERR[404];
+    if(!r.ok)return 'O GitHub respondeu erro '+r.status+'. Tente de novo.';
+    const sc=r.headers.get('x-oauth-scopes');
+    if(sc!==null&&!/(^|,\s*)(public_)?repo(\s*,|$)/.test(sc))return 'Esta chave clássica não tem a permissão “repo” (ou “public_repo”). Marque essa opção ao criar a chave.';
+    return '';
+  }catch(e){return ERR.net}
+}
+function showTok(err){
   let m=document.getElementById('tok');
   if(!m){m=document.createElement('div');m.id='tok';m.className='tok';document.body.appendChild(m);
-    m.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===m||(b&&b.dataset.t==='x')){m.hidden=true;return}
+    m.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===m||(b&&b.dataset.t==='x')){m.hidden=true;return}
       if(!b)return;
-      if(b.dataset.t==='ok'){const v=m.querySelector('input').value.trim();if(!v)return;try{localStorage.setItem(TKK,v)}catch(err){}m.hidden=true;setSt('Chave salva neste aparelho');if(dirty)saveGitHub()}
-      if(b.dataset.t==='rm'){try{localStorage.removeItem(TKK)}catch(err){}m.querySelector('input').value='';setSt('Chave removida deste aparelho');m.hidden=true}});}
-  const has=!!getTok();
+      const inp=m.querySelector('input'),out=m.querySelector('.err');
+      if(b.dataset.t==='eye'){const show=inp.type==='password';inp.type=show?'text':'password';b.setAttribute('aria-label',show?'Ocultar chave':'Mostrar chave');b.innerHTML=show?EYE_OFF:EYE;inp.focus();return}
+      if(b.dataset.t==='ok'){const v=inp.value.trim();if(!v){out.textContent='Cole a chave primeiro.';out.hidden=false;return}
+        b.disabled=true;b.textContent='Verificando…';out.hidden=true;
+        const bad=await checkTok(v);b.disabled=false;b.textContent='Salvar chave';
+        if(bad){out.textContent=bad;out.hidden=false;return}
+        try{localStorage.setItem(TKK,v)}catch(err){}
+        m.hidden=true;setSt('Chave cadastrada neste aparelho.');if(dirty)saveGitHub();return}
+      if(b.dataset.t==='rm'){try{localStorage.removeItem(TKK)}catch(err){}setSt('Chave removida deste aparelho');m.hidden=true}});}
+  const has=getTok();
   m.innerHTML=`<div class="tokbox" role="dialog" aria-label="Chave do GitHub"><h3>Chave do GitHub</h3>
-   <p>${has?'Este aparelho já tem uma chave salva. Cole outra para trocar.':'Para salvar, este aparelho precisa da sua chave. Ela fica guardada só neste navegador.'}</p>
-   <input type="password" class="f" placeholder="github_pat_…" autocomplete="off" aria-label="Chave">
+   <p>${has?'Esta é a chave cadastrada neste aparelho. Ela é usada sempre que você salva.':'Cadastre a chave uma vez neste aparelho. Depois, “Salvar alterações” usa ela sozinho.'}</p>
+   <p class="err" ${err?'':'hidden'}>${esc(err||'')}</p>
+   <div class="pw"><input type="password" class="f" placeholder="github_pat_…" autocomplete="off" spellcheck="false" aria-label="Chave" value="${esc(has)}"><button class="eye" data-t="eye" aria-label="Mostrar chave">${EYE}</button></div>
    <div class="tokacts"><button class="btn pri" data-t="ok">Salvar chave</button>${has?'<button class="btn" data-t="rm">Remover deste aparelho</button>':''}<button class="btn" data-t="x">Fechar</button></div>
-   <details><summary>Como criar a chave (só uma vez)</summary><ol>
+   <details ${err&&!/conexão/.test(err)?'open':''}><summary>Como criar a chave (só uma vez)</summary><ol>
     <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
     <li>Nome: <b>Léo e Anna</b>. Expiração: a mais longa possível.</li>
     <li>Repository access: <b>Only select repositories</b> → <b>leo-e-anna</b>.</li>
-    <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+    <li>Permissions → Repository permissions → <b>Contents</b> → <b>Read and write</b>.</li>
     <li>Toque em <b>Generate token</b>, copie e cole aqui. Use a mesma chave nos outros aparelhos.</li></ol></details></div>`;
-  m.hidden=false;setTimeout(()=>m.querySelector('input').focus(),50);
+  m.hidden=false;setTimeout(()=>{const i=m.querySelector('input');if(!has)i.focus()},50);
 }
+const EYE='<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF='<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
 if(HOSTED){document.title='Léo e Anna · Editar';}
 window.__site={phoneHTML,cleanData};
 render();
