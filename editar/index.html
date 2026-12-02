@@ -267,17 +267,16 @@ h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
 .gate>b{color:#111;font:700 40px/1 "Barlow Condensed",sans-serif}
 .gate .go{margin-top:6px;min-height:52px;padding:0 30px;border:0;border-radius:999px;background:var(--pri);color:#fff;font-weight:800;font-size:17px}
 .gate .inst{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:2px solid var(--acc);border-radius:999px;background:rgba(255,255,255,.85);color:var(--acc);font-weight:800}
+.gate .inst[hidden]{display:none}
 .gate .inst svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.how{width:100%;max-width:340px;background:#fff;color:var(--ink);border-radius:18px;padding:16px 18px;text-align:left;font-size:15px;line-height:1.45;box-shadow:0 14px 30px -16px rgba(0,0,0,.3)}
-.how[hidden]{display:none}
-.how p{margin:0 0 4px;font-weight:800}.how ol{margin:0 0 10px;padding-left:20px}.how li{margin:2px 0}
-.how .x{border:0;background:none;color:var(--acc);font-weight:800;padding:6px 0}
 @media(max-width:340px){.days button{font-size:13px}.days button small{font-size:9.5px}}`;
 
 function phoneApp(D,FORCE,FDAY,HOSTED){
   var DAYS=[['seg','Seg','Segunda'],['ter','Ter','Terça'],['qua','Qua','Quarta'],['qui','Qui','Quinta'],['sex','Sex','Sexta'],['sab','Sáb','Sábado'],['dom','Dom','Domingo']];
-  var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
-  window.addEventListener('appinstalled',function(){var h=document.getElementById('how');if(h)h.hidden=true});
+  var dp=window.__dp||null;
+  function instBtn(on){var i=document.getElementById('inst');if(i)i.hidden=!on}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;instBtn(true)});
+  window.addEventListener('appinstalled',function(){dp=null;instBtn(false)});
   var THEME={leo:['#cdeed6','#2f7a4a'],anna:['#d0142c','#c8102e']};
   var KEY='leoanna-cargas',UK='leoanna-user',TK='leoanna-tip',ov={},user=null,tipOff=false,ICON='';
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -339,9 +338,7 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
   function setC(i,v){var e=D.users[user].days[day].ex[i];ov[key(e)]={v:String(v),b:String(e.c||'')};save()}
   document.addEventListener('click',function(ev){
     if(ev.target.closest('#gate')){
-      if(ev.target.closest('#inst')){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null},function(){})}else{document.getElementById('how').hidden=false;document.getElementById('gate').classList.add('open')}return}
-      if(ev.target.closest('.x')){document.getElementById('how').hidden=true;document.getElementById('gate').classList.remove('open');return}
-      if(ev.target.closest('#how'))return;
+      if(ev.target.closest('#inst')){if(dp){var d=dp;d.prompt();d.userChoice.then(function(r){if(r&&r.outcome==='accepted'){dp=null;instBtn(false)}},function(){})}return}
       goFs();return}
     var b=ev.target.closest('button');if(!b)return;
     if(b.dataset.u){user=b.dataset.u;put(UK,user);render();return}
@@ -369,8 +366,7 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
     navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update().catch(function(){});document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')r.update().catch(function(){})})}).catch(function(){});
   }catch(e){}}
   if(canFs){var g=document.createElement('div');g.id='gate';g.className='gate';g.innerHTML=(ICON?'<img src="'+ICON+'" alt="">':'')+'<b>Léo e Anna</b><button class="go">Toque para abrir</button>'+
-     '<button class="inst" id="inst"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v7M8.5 11.5H15.5"/></svg>Modo App</button>'+
-     '<div class="how" id="how" hidden><p>No Chrome</p><ol><li>Toque nos três pontinhos <b>⋮</b> no canto de cima</li><li>Escolha <b>Adicionar à tela inicial</b></li><li>Confirme em <b>Adicionar</b></li></ol><p>No Samsung Internet</p><ol><li>Toque no menu <b>≡</b> embaixo</li><li>Escolha <b>Adicionar página a</b> → <b>Tela inicial</b></li></ol>Depois é só abrir pelo ícone <b>Léo e Anna</b>.<br><button class="x">Fechar</button></div>';document.body.appendChild(g);gate()}
+     '<button class="inst" id="inst"'+(dp?'':' hidden')+'><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v7M8.5 11.5H15.5"/></svg>Modo App</button>';document.body.appendChild(g);gate()}
 }
 
 function cleanData(data){
@@ -381,7 +377,7 @@ function cleanData(data){
 function phoneHTML(data,force,fday,hosted){
   const json=JSON.stringify(cleanData(data)).replace(/</g,'\\u003c');
   const extra=hosted?'<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">':'';
-  return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#cdeed6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Léo e Anna"><meta name="application-name" content="Léo e Anna"><title>Léo e Anna</title>'+extra+'<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet"><style>'+PCSS+'</style></head><body><div id="app"></div><script>('+phoneApp.toString()+')('+json+','+JSON.stringify(force||null)+','+JSON.stringify(fday||null)+','+(hosted?'true':'false')+');<\/script></body></html>';
+  return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#cdeed6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Léo e Anna"><meta name="application-name" content="Léo e Anna"><title>Léo e Anna</title>'+extra+(hosted?'<script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__dp=e});<\/script>':'')+'<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet"><style>'+PCSS+'</style></head><body><div id="app"></div><script>('+phoneApp.toString()+')('+json+','+JSON.stringify(force||null)+','+JSON.stringify(fday||null)+','+(hosted?'true':'false')+');<\/script></body></html>';
 }
 
 /* ---------- site: GitHub ---------- */
