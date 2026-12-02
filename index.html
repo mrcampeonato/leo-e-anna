@@ -106,7 +106,7 @@ h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
     document.body.dataset.who=user;
     var tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=THEME[user][0];
     DAYS.forEach(function(x){if(x[0]===day)dn=x[2]});
-    var h='<header><div class="bar"><h1>Léo e Anna</h1>'+(FORCE||!standalone||/SamsungBrowser/i.test(navigator.userAgent)?'':'<button class="cls" data-a="close" aria-label="Fechar o app"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Fechar</button>')+'</div><div class="who">'+['leo','anna'].map(function(u){return '<button data-u="'+u+'" class="'+(u===user?'on':'')+'">'+esc(D.users[u].name)+'</button>'}).join('')+'</div></header>';
+    var h='<header><div class="bar"><h1>Léo e Anna</h1>'+(FORCE?'':(standalone?(/SamsungBrowser/i.test(navigator.userAgent)?'':'<button class="cls" data-a="close" aria-label="Fechar o app"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Fechar</button>'):(canFs?'<button class="cls" data-a="min" aria-label="Minimizar"><svg viewBox="0 0 24 24"><path d="M5 18h14"/></svg>Minimizar</button>':'')))+'</div><div class="who">'+['leo','anna'].map(function(u){return '<button data-u="'+u+'" class="'+(u===user?'on':'')+'">'+esc(D.users[u].name)+'</button>'}).join('')+'</div></header>';
     h+='<nav class="days">'+DAYS.map(function(x){var n=(U.days[x[0]]||{ex:[]}).ex.length;return '<button data-d="'+x[0]+'" class="'+(x[0]===day?'on ':'')+(x[0]===today?'today ':'')+(n?'':'rest')+'">'+x[1]+'<small>'+(x[0]===today?'hoje':(n?n+' ex.':'folga'))+'</small></button>'}).join('')+'</nav>';
     h+='<main>';
     if(!standalone&&!canFs&&!tipOff)h+='<div class="tip"><b>Use como app</b>Toque em Compartilhar → “Adicionar à Tela de Início” para abrir sem as barras do navegador.<br><button data-a="tip">Entendi</button></div>';
@@ -133,6 +133,9 @@ h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
     if(b.dataset.u){user=b.dataset.u;put(UK,user);render();return}
     if(b.dataset.d){day=b.dataset.d;render();window.scrollTo(0,0);return}
     if(b.dataset.a==='close'){window.close();return}
+    if(b.dataset.a==='min'){
+      if(isFs()){var x=document.exitFullscreen||document.webkitExitFullscreen;try{var q=x&&x.call(document);if(q&&q.catch)q.catch(function(){})}catch(e){}}
+      var g=document.getElementById('gate');if(g)g.hidden=false;window.scrollTo(0,0);return}
     if(b.dataset.a==='tip'){tipOff=true;put(TK,'1');render();return}
     var card=b.closest('.card');if(!card)return;var i=+card.dataset.i,inp=card.querySelector('input');
     if(b.dataset.a==='r'){delete ov[key(D.users[user].days[day].ex[i])];save();render();toast('Carga original restaurada');return}
