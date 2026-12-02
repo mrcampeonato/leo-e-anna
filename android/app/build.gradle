@@ -10,7 +10,11 @@ android {
         targetSdk 34
         versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '1')
         versionName '1.' + (System.getenv('VERSION_CODE') ?: '0')
+        // Chave para salvar as cargas no GitHub (vem do segredo CARGAS_TOKEN do repositório)
+        buildConfigField 'String', 'CARGAS_TOKEN', '"' + (System.getenv('CARGAS_TOKEN') ?: '') + '"'
     }
+
+    buildFeatures { buildConfig true }
 
     // Chave de assinatura: a mesma em todas as versões, para o Android aceitar as atualizações
     signingConfigs {

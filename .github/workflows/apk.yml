@@ -27,6 +27,7 @@ jobs:
       - name: Montar APK
         env:
           VERSION_CODE: ${{ github.run_number }}
+          CARGAS_TOKEN: ${{ secrets.CARGAS_TOKEN }}
         run: gradle -p android assembleRelease --no-daemon --stacktrace
 
       - name: Renomear

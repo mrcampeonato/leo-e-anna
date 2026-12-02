@@ -96,5 +96,11 @@ public class MainActivity extends Activity {
         public void close() {
             runOnUiThread(() -> finishAndRemoveTask());
         }
+
+        /** Chave usada pelo app para salvar as cargas no GitHub. */
+        @JavascriptInterface
+        public String token() {
+            return BuildConfig.CARGAS_TOKEN;
+        }
     }
 }
