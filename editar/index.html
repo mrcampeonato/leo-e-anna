@@ -455,7 +455,7 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
     m=document.getElementById('pn');var i=m.querySelector('input');setTimeout(function(){i.focus()},60);
     function go(){var v=i.value.trim();if(!/^\d{4,8}$/.test(v)){err('Use de 4 a 8 números.');return}cb(v,err)}
     function err(t){var e=m.querySelector('.pne');e.textContent=t;e.hidden=false;i.value='';i.focus()}
-    m.addEventListener('click',function(ev){if(ev.target===m||ev.target.dataset.p==='x'){m.remove();return}if(ev.target.dataset.p==='ok')go()});
+    m.addEventListener('click',function(ev){if(ev.target===m||ev.target.dataset.p==='x'){m.remove();var gg=document.getElementById('gate');if(gg&&inApk)gg.hidden=true;return}if(ev.target.dataset.p==='ok')go()});
     i.addEventListener('keydown',function(ev){if(ev.key==='Enter')go()});}
   function abrirEditor(){var m=document.getElementById('pn');if(m)m.remove();location.href='editar/'}
   function admin(){
@@ -508,8 +508,13 @@ function phoneApp(D,FORCE,FDAY,HOSTED){
     navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl&&!reloaded){reloaded=true;location.reload()}});
     navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update().catch(function(){});document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')r.update().catch(function(){})})}).catch(function(){});
   }catch(e){}}
-  if(canFs||(inApk&&!FORCE)){var g=document.createElement('div');g.id='gate';g.className='gate';g.innerHTML=(ICON?'<img src="'+ICON+'" alt="">':'')+'<b>Léo e Anna</b><button class="go">Toque para abrir</button>'+
-     '<button class="inst" id="inst"'+(dp?'':' hidden')+'><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v7M8.5 11.5H15.5"/></svg>Modo App</button>';document.body.appendChild(g);gate();if(inApk&&location.hash==='#voltar'){g.hidden=true;try{history.replaceState(null,'',location.pathname)}catch(e){}}}
+  if(canFs||(inApk&&!FORCE)){var g=document.createElement('div');g.id='gate';g.className='gate';g.innerHTML=(ICON?'<img src="'+ICON+'" alt="">':'')+'<b>Léo e Anna</b>'+(inApk?'':'<button class="go">Toque para abrir</button>')+
+     '<button class="inst" id="inst"'+(dp?'':' hidden')+'><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v7M8.5 11.5H15.5"/></svg>Modo App</button>';document.body.appendChild(g);gate();
+    if(inApk){
+      if(location.hash==='#voltar'){g.hidden=true;try{history.replaceState(null,'',location.pathname)}catch(e){}}
+      else{var splash=setTimeout(function(){g.hidden=true},1000);   /* abertura: 1 s e vai para os treinos */
+        g.addEventListener('pointerdown',function(){clearTimeout(splash)});}   /* segurando o título, espera o PIN */
+    }}
 }
 
 function cleanData(data){
